@@ -10,8 +10,25 @@
 1. Установите `panos-lsp` и положите его в `PATH` (или укажите полный путь
    в `cmd` при настройке ниже) — один из вариантов:
 
-   - Скачать готовый бинарник со страницы [релизов panos](https://github.com/Garius6/panos/releases/latest)
-     (Linux/macOS-arm64/Windows).
+   - **mason.nvim** — panos-lsp не в официальном registry (нет апстрим-PR
+     под это), но ставится через собственный `file:`-registry этого
+     репозитория. Нужен `yq` в `PATH` (`brew install yq` / пакет
+     дистрибутива — это требование самого mason для `file:`-источников).
+
+     ```lua
+     require("mason").setup({
+       registries = {
+         "file:" .. vim.fn.expand("~/путь/до/panos.nvim/mason-registry"),
+         "github:mason-org/mason-registry", -- дефолт, не терять остальные пакеты
+       },
+     })
+     ```
+
+     Дальше `:MasonInstall panos-lsp` (или через `:Mason` UI) — качает
+     нужный бинарник напрямую с [релизов panos](https://github.com/Garius6/panos/releases)
+     под вашу платформу (Linux/macOS-arm64/Windows) и кладёт в
+     `mason`-managed `PATH`, panos.nvim подхватит его автоматически.
+   - Скачать готовый бинарник вручную со страницы [релизов panos](https://github.com/Garius6/panos/releases/latest).
    - Собрать из исходников: клонировать [Garius6/panos](https://github.com/Garius6/panos)
      и `just build-lsp` (или `odin build ./lsp -out:panos-lsp`).
 

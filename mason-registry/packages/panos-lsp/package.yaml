@@ -1,0 +1,28 @@
+---
+name: panos-lsp
+description: |
+  LSP-сервер для panos — диагностика, hover, автокомплит, go-to-definition,
+  references/rename на весь граф импортов.
+homepage: https://github.com/Garius6/panos
+licenses:
+  - MIT
+languages:
+  - panos
+categories:
+  - LSP
+
+source:
+  id: pkg:github/Garius6/panos@v0.1.0
+  asset:
+    - target: linux_x64
+      file: panos-lsp-linux-amd64
+    - target: darwin_arm64
+      file: panos-lsp-macos-arm64
+    - target: win_x64
+      file: panos-lsp-windows-amd64.exe
+
+bin:
+  panos-lsp: "{{source.asset.file}}"
+
+neovim:
+  lspconfig: panos_lsp
