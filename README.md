@@ -1,41 +1,52 @@
-# Panos LSP для Neovim
+# panos.nvim
 
-Минимальная интеграция: filetype-детект `.ps` → `panos` + запуск отдельного
-LSP-бинарника `panos-lsp` через встроенный `vim.lsp` (Neovim 0.8+, без
-зависимостей вроде `nvim-lspconfig`).
-
-Panos собирается как 2 независимых бинарника из общего пакета `core`:
-интерпретатор (`panos`) и LSP-сервер (`panos-lsp`).
+Плагин для [panos](https://github.com/Garius6/panos) — скриптового языка с
+русскими ключевыми словами. Минимальная интеграция: filetype-детект `.ps` →
+`panos` + запуск отдельного LSP-бинарника `panos-lsp` через встроенный
+`vim.lsp` (Neovim 0.8+, без зависимостей вроде `nvim-lspconfig`).
 
 ## Установка
 
-1. Соберите LSP-бинарник и положите его в PATH (или укажите полный путь в `cmd`):
+1. Установите `panos-lsp` и положите его в `PATH` (или укажите полный путь
+   в `cmd` при настройке ниже) — один из вариантов:
 
-   ```sh
-   just build-lsp   # или: odin build ./lsp -out:panos-lsp
-   ```
+   - Скачать готовый бинарник со страницы [релизов panos](https://github.com/Garius6/panos/releases/latest)
+     (Linux/macOS-arm64/Windows).
+   - Собрать из исходников: клонировать [Garius6/panos](https://github.com/Garius6/panos)
+     и `just build-lsp` (или `odin build ./lsp -out:panos-lsp`).
 
-2. Добавьте `editors/nvim` в runtimepath и вызовите `setup()`.
+2. Поставьте плагин через менеджер плагинов.
 
    **lazy.nvim:**
 
    ```lua
    {
-     dir = "/путь/до/panos/editors/nvim",
-     name = "panos-lsp",
+     "Garius6/panos.nvim",
      ft = "panos",
      config = function()
        require("panos").setup()
-       -- или с явным путём к бинарнику:
-       -- require("panos").setup({ cmd = { "/путь/до/panos/panos-lsp" } })
+       -- или с явным путём к бинарнику, если panos-lsp не в PATH:
+       -- require("panos").setup({ cmd = { "/путь/до/panos-lsp" } })
      end,
    }
    ```
 
-   **Голый init.lua:**
+   **packer.nvim:**
 
    ```lua
-   vim.opt.runtimepath:append("/путь/до/panos/editors/nvim")
+   use({
+     "Garius6/panos.nvim",
+     ft = "panos",
+     config = function()
+       require("panos").setup()
+     end,
+   })
+   ```
+
+   **Голый init.lua (без менеджера плагинов):**
+
+   ```lua
+   vim.opt.runtimepath:append("/путь/до/panos.nvim")
    require("panos").setup()
    ```
 
@@ -77,5 +88,6 @@ vim.keymap.set("n", "gd", vim.lsp.buf.definition)
   букве, строки с escape-последовательностями, числа, операторы), но не
   умеет то, что даёт tree-sitter (структурная навигация, инкрементальные
   правки, textobjects). Список ключевых слов в `syntax/panos.vim`
-  синхронизирован вручную с `core/lexer.odin::lookup_ident` — держать в
-  курсе при добавлении новых слов в язык.
+  синхронизирован вручную с `core/lexer.odin::lookup_ident` в основном
+  репозитории [Garius6/panos](https://github.com/Garius6/panos) — держать
+  в курсе при добавлении новых слов в язык.

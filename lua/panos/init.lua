@@ -1,10 +1,10 @@
 -- Минимальный клиент для LSP-сервера panos (отдельный бинарник panos-lsp).
--- Использование — см. editors/nvim/README.md.
+-- Использование — см. README.md.
 local M = {}
 
 M.config = {
 	-- Полный путь к бинарнику, если panos-lsp не в PATH — например
-	-- cmd = { "/Users/you/dev/panos/panos-lsp" }.
+	-- cmd = { "/Users/you/bins/panos-lsp" }.
 	cmd = { "panos-lsp" },
 	filetypes = { "panos" },
 	-- Маркеры корня проекта — тот же Justfile, что использует сам panos.
