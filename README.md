@@ -3,7 +3,10 @@
 Плагин для [panos](https://github.com/Garius6/panos) — скриптового языка с
 русскими ключевыми словами. Минимальная интеграция: filetype-детект `.ps` →
 `panos` + запуск отдельного LSP-бинарника `panos-lsp` через встроенный
-`vim.lsp` (Neovim 0.8+, без зависимостей вроде `nvim-lspconfig`).
+`vim.lsp` (Neovim 0.11+ — регистрируется через `vim.lsp.config`/
+`vim.lsp.enable`, поэтому `:lsp restart panos`/`:lsp stop panos` работают
+как положено; на Neovim < 0.11 автоматический фолбэк на `vim.lsp.start` —
+без зависимостей вроде `nvim-lspconfig` в обоих случаях).
 
 ## Установка
 
