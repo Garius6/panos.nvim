@@ -98,6 +98,18 @@ vim.keymap.set("n", "K", vim.lsp.buf.hover)
 vim.keymap.set("n", "gd", vim.lsp.buf.definition)
 ```
 
+## Логи
+
+`:PanosLogs` — два вертикальных сплита-терминала: слева протокольный лог
+`vim.lsp` (JSON-RPC трейс, требует `vim.lsp.log.set_level("trace")` для
+полного дампа сообщений — по умолчанию только warning/error), справа —
+сырой `stderr` самого процесса `panos-lsp` (Odin-паники/трейсы, которые
+`vim.lsp.log` **не** ловит целиком — сервер запускается через
+`sh -c "... 2>>файл"`, не напрямую, именно ради этого). Путь ко второму
+файлу — `require("panos").stderr_log_path` (по умолчанию
+`stdpath("cache") .. "/panos-lsp-stderr.log"`, обнуляется при каждом
+запуске Neovim, копится по всей сессии — включая рестарты клиента).
+
 ## Известные ограничения (MVP)
 
 - **`.ps` конфликтует с PostScript.** `ftdetect/panos.lua` переопределяет
