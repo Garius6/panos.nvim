@@ -14,7 +14,7 @@ M.config = {
 -- Neovim сам тегирует stderr сервера ERROR-строками ВНУТРИ vim.lsp.log
 -- (см. :help lsp-log), но это смешано с протокольным трейсом и неполно —
 -- собственный файл через shell-обёртку ниже надёжнее для настоящего
--- падения/паники panos-lsp (Odin-трейс, а не JSON-RPC).
+-- падения/паники panos-lsp (Zig-трейс, а не JSON-RPC).
 M.stderr_log_path = vim.fn.stdpath("cache") .. "/panos-lsp-stderr.log"
 
 -- Каждой строке cmd — свои кавычки (путь к бинарнику может содержать
@@ -80,7 +80,7 @@ function M.setup(opts)
 	end
 
 	-- :PanosLogs — два вертикальных сплита: протокольный лог vim.lsp (левый)
-	-- и сырой stderr процесса panos-lsp (правый, паники/Odin-трейс).
+	-- и сырой stderr процесса panos-lsp (правый, паники/Zig-трейс).
 	vim.api.nvim_create_user_command("PanosLogs", function()
 		vim.cmd("vsplit | terminal tail -n +1 -f " .. vim.fn.shellescape(vim.lsp.log.get_filename()))
 		vim.cmd("vsplit | terminal tail -n +1 -f " .. vim.fn.shellescape(M.stderr_log_path))

@@ -1,7 +1,7 @@
 # panos.nvim
 
 Плагин для [panos](https://github.com/Garius6/panos) — скриптового языка с
-русскими ключевыми словами. Минимальная интеграция: filetype-детект `.ps` →
+русскими ключевыми словами. Минимальная интеграция: filetype-детект `.pns` →
 `panos` + запуск отдельного LSP-бинарника `panos-lsp` через встроенный
 `vim.lsp` (Neovim 0.11+ — регистрируется через `vim.lsp.config`/
 `vim.lsp.enable`, поэтому `:lsp restart panos`/`:lsp stop panos` работают
@@ -33,7 +33,7 @@
      `mason`-managed `PATH`, panos.nvim подхватит его автоматически.
    - Скачать готовый бинарник вручную со страницы [релизов panos](https://github.com/Garius6/panos/releases/latest).
    - Собрать из исходников: клонировать [Garius6/panos](https://github.com/Garius6/panos)
-     и `just build-lsp` (или `odin build ./lsp -out:panos-lsp`).
+     и выполнить `just build-lsp` (либо `zig build lsp`).
 
 2. Поставьте плагин через менеджер плагинов.
 
@@ -133,7 +133,7 @@ vim.keymap.set("n", "gd", vim.lsp.buf.definition)
 `:PanosLogs` — два вертикальных сплита-терминала: слева протокольный лог
 `vim.lsp` (JSON-RPC трейс, требует `vim.lsp.log.set_level("trace")` для
 полного дампа сообщений — по умолчанию только warning/error), справа —
-сырой `stderr` самого процесса `panos-lsp` (Odin-паники/трейсы, которые
+сырой `stderr` самого процесса `panos-lsp` (Zig-паники/трейсы, которые
 `vim.lsp.log` **не** ловит целиком — сервер запускается через
 `sh -c "... 2>>файл"`, не напрямую, именно ради этого). Путь ко второму
 файлу — `require("panos").stderr_log_path` (по умолчанию
@@ -142,14 +142,15 @@ vim.keymap.set("n", "gd", vim.lsp.buf.definition)
 
 ## Известные ограничения (MVP)
 
-- **`.ps` конфликтует с PostScript.** `ftdetect/panos.lua` переопределяет
-  расширение глобально. Если вы реально работаете с `.ps`-PostScript —
-  сузьте паттерн под свой проект вместо `extension = { ps = "panos" }`.
+- **Основное расширение — `.pns`.** Старые Panos-файлы с `.ps` по-прежнему
+  понимает сам компилятор, но плагин намеренно не захватывает это расширение:
+  оно принадлежит PostScript. Для не переименованного файла выполните
+  `:setfiletype panos`.
 - **Нет tree-sitter грамматики** — `syntax/panos.vim` даёт классическую
   regex-based подсветку (ключевые слова, типы/конструкторы по заглавной
   букве, строки с escape-последовательностями, числа, операторы), но не
   умеет то, что даёт tree-sitter (структурная навигация, инкрементальные
   правки, textobjects). Список ключевых слов в `syntax/panos.vim`
-  синхронизирован вручную с `core/lexer.odin::lookup_ident` в основном
+  синхронизирован вручную с `zig/core/token.zig::lookupKeyword` в основном
   репозитории [Garius6/panos](https://github.com/Garius6/panos) — держать
   в курсе при добавлении новых слов в язык.
